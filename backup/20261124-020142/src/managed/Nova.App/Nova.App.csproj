@@ -1,0 +1,87 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.22621.0</TargetPlatformMinVersion>
+    <RootNamespace>Nova.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon Condition="Exists('Assets\AppIcon.ico')">Assets\AppIcon.ico</ApplicationIcon>
+    <Platforms>x64</Platforms>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
+    <PublishProfile Condition="Exists('Properties\PublishProfiles\win-x64.pubxml')">win-x64.pubxml</PublishProfile>
+    <UseWinUI>true</UseWinUI>
+    <WinUISDKReferences>false</WinUISDKReferences>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <AppxPackageSigningEnabled>false</AppxPackageSigningEnabled>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <Version>1.0.0.6</Version>
+    <AssemblyVersion>1.0.0.6</AssemblyVersion>
+    <FileVersion>1.0.0.6</FileVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\**\*" Exclude="Assets\MasterIcon1024.png" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(DisableMsixProjectCapabilityAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
+    <ProjectCapability Include="Msix" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Pinned stable package versions - verified 2026-11-23 -->
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2957" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.0" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinApp" Version="0.8.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="10.0.0" />
+    <PackageReference Include="Serilog" Version="4.2.0" />
+    <PackageReference Include="Serilog.Extensions.Logging" Version="9.0.0" />
+    <PackageReference Include="Serilog.Sinks.File" Version="6.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Nova.Core\Nova.Core.csproj" />
+    <ProjectReference Include="..\Nova.Contracts\Nova.Contracts.csproj" />
+    <ProjectReference Include="..\Nova.Library\Nova.Library.csproj" />
+    <ProjectReference Include="..\Nova.Power\Nova.Power.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Native Renderer executable -->
+    <Content Include="..\..\..\build\native\Release\nova-renderer.exe" Link="nova-renderer.exe" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\..\..\build\native\Release\nova-renderer.exe')" />
+    <Content Include="..\..\..\build\native\Debug\nova-renderer.exe" Link="nova-renderer.exe" CopyToOutputDirectory="PreserveNewest" Condition="!Exists('..\..\..\build\native\Release\nova-renderer.exe') and Exists('..\..\..\build\native\Debug\nova-renderer.exe')" />
+
+    <!-- Nova Agent supervisor executable payload and runtime dependencies -->
+    <Content Include="..\Nova.Agent\bin\$(Configuration)\net10.0\win-x64\Nova.Agent.exe" Link="Nova.Agent.exe" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\Nova.Agent\bin\$(Configuration)\net10.0\win-x64\Nova.Agent.exe')" />
+    <Content Include="..\Nova.Agent\bin\$(Configuration)\net10.0\win-x64\Nova.Agent.dll" Link="Nova.Agent.dll" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\Nova.Agent\bin\$(Configuration)\net10.0\win-x64\Nova.Agent.dll')" />
+    <Content Include="..\Nova.Agent\bin\$(Configuration)\net10.0\win-x64\Nova.Agent.runtimeconfig.json" Link="Nova.Agent.runtimeconfig.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\Nova.Agent\bin\$(Configuration)\net10.0\win-x64\Nova.Agent.runtimeconfig.json')" />
+    <Content Include="..\Nova.Agent\bin\$(Configuration)\net10.0\win-x64\Nova.Agent.deps.json" Link="Nova.Agent.deps.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\Nova.Agent\bin\$(Configuration)\net10.0\win-x64\Nova.Agent.deps.json')" />
+    <Content Include="..\Nova.Agent\bin\$(Configuration)\net10.0\win-x64\Serilog.Sinks.Console.dll" Link="Serilog.Sinks.Console.dll" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\Nova.Agent\bin\$(Configuration)\net10.0\win-x64\Serilog.Sinks.Console.dll')" />
+    <Content Include="..\Nova.Agent\bin\$(Configuration)\net10.0\Nova.Agent.exe" Link="Nova.Agent.exe" CopyToOutputDirectory="PreserveNewest" Condition="!Exists('..\Nova.Agent\bin\$(Configuration)\net10.0\win-x64\Nova.Agent.exe') and Exists('..\Nova.Agent\bin\$(Configuration)\net10.0\Nova.Agent.exe')" />
+    <Content Include="..\Nova.Agent\bin\$(Configuration)\net10.0\Nova.Agent.dll" Link="Nova.Agent.dll" CopyToOutputDirectory="PreserveNewest" Condition="!Exists('..\Nova.Agent\bin\$(Configuration)\net10.0\win-x64\Nova.Agent.dll') and Exists('..\Nova.Agent\bin\$(Configuration)\net10.0\Nova.Agent.dll')" />
+    <Content Include="..\Nova.Agent\bin\$(Configuration)\net10.0\Nova.Agent.runtimeconfig.json" Link="Nova.Agent.runtimeconfig.json" CopyToOutputDirectory="PreserveNewest" Condition="!Exists('..\Nova.Agent\bin\$(Configuration)\net10.0\win-x64\Nova.Agent.runtimeconfig.json') and Exists('..\Nova.Agent\bin\$(Configuration)\net10.0\Nova.Agent.runtimeconfig.json')" />
+    <Content Include="..\Nova.Agent\bin\$(Configuration)\net10.0\Nova.Agent.deps.json" Link="Nova.Agent.deps.json" CopyToOutputDirectory="PreserveNewest" Condition="!Exists('..\Nova.Agent\bin\$(Configuration)\net10.0\win-x64\Nova.Agent.deps.json') and Exists('..\Nova.Agent\bin\$(Configuration)\net10.0\Nova.Agent.deps.json')" />
+    <Content Include="..\Nova.Agent\bin\$(Configuration)\net10.0\Serilog.Sinks.Console.dll" Link="Serilog.Sinks.Console.dll" CopyToOutputDirectory="PreserveNewest" Condition="!Exists('..\Nova.Agent\bin\$(Configuration)\net10.0\win-x64\Serilog.Sinks.Console.dll') and Exists('..\Nova.Agent\bin\$(Configuration)\net10.0\Serilog.Sinks.Console.dll')" />
+
+    <!-- Native Web Runtime templates -->
+    <Content Include="..\..\..\packages\web-runtime\**\*" Link="packages\web-runtime\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+
+    <!-- Sample wallpapers catalog -->
+    <Content Include="..\..\..\samples\**\*" Link="samples\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\..\..\samples')" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <HidePackagePublishMenuAddedByProject Condition="'$(DisableHasPackageAndPublishMenuAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">true</HidePackagePublishMenuAddedByProject>
+    <HasPackageAndPublishMenu Condition="'$(DisableHasPackageAndPublishMenuAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">true</HasPackageAndPublishMenu>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PublishReadyToRun>False</PublishReadyToRun>
+    <PublishTrimmed>False</PublishTrimmed>
+  </PropertyGroup>
+
+</Project>

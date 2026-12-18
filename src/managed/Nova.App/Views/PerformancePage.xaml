@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    NOVA Live — Performance Center
+    Blueprint: Section 17.3 (screen 12), Section 6.11
+    "A metric that cannot be read shows Unavailable. Never zero or estimated values."
+-->
+<Page
+    x:Class="Nova.App.Views.PerformancePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="Transparent">
+
+    <ScrollViewer Margin="{StaticResource NovaPageMargin}">
+        <StackPanel Spacing="0">
+            <!-- Header -->
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Performance Center" Style="{StaticResource TitleTextBlockStyle}" />
+                    <TextBlock Text="Measured resource usage — unavailable metrics are shown as such, never estimated"
+                               Style="{StaticResource NovaSecondaryTextStyle}" Margin="0,2,0,0" />
+                </StackPanel>
+                <!-- NOVA only / Whole system toggle -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                    <RadioButton Content="NOVA only" IsChecked="True" GroupName="PerfScope" />
+                    <RadioButton Content="Whole system" GroupName="PerfScope" />
+                </StackPanel>
+            </Grid>
+
+            <!-- Info bar: metrics require an active wallpaper session -->
+            <InfoBar IsOpen="True"
+                     Severity="Informational"
+                     Title="No active wallpaper session"
+                     Message="Apply a live wallpaper to see real performance measurements. CPU and GPU metrics are sampled only while this page is open."
+                     IsClosable="True"
+                     Margin="0,0,0,16" />
+
+            <!-- Metric cards grid -->
+            <TextBlock Text="Current Metrics" Style="{StaticResource NovaSectionHeaderStyle}" />
+
+            <Grid ColumnSpacing="12" RowSpacing="12" Margin="0,8,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- CPU -->
+                <Border Grid.Row="0" Grid.Column="0"
+                        Style="{StaticResource NovaStatusBadgeStyle}"
+                        Padding="20,16" CornerRadius="{StaticResource NovaCardRadius}">
+                    <StackPanel Spacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xECA6;" FontSize="16" Foreground="{StaticResource NovaCyanBrush}" />
+                            <TextBlock Text="CPU" FontWeight="SemiBold" Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                        </StackPanel>
+                        <TextBlock Text="Unavailable"
+                                   FontSize="{StaticResource NovaFontSizeSubtitle}"
+                                   FontWeight="Bold"
+                                   Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                        <TextBlock Text="Open this page with an active wallpaper to measure"
+                                   FontSize="11"
+                                   Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <!-- GPU 3D -->
+                <Border Grid.Row="0" Grid.Column="1"
+                        Style="{StaticResource NovaStatusBadgeStyle}"
+                        Padding="20,16" CornerRadius="{StaticResource NovaCardRadius}">
+                    <StackPanel Spacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE950;" FontSize="16" Foreground="{StaticResource NovaVioletBrush}" />
+                            <TextBlock Text="GPU 3D" FontWeight="SemiBold" Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                        </StackPanel>
+                        <TextBlock Text="Unavailable"
+                                   FontSize="{StaticResource NovaFontSizeSubtitle}"
+                                   FontWeight="Bold"
+                                   Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                        <TextBlock Text="Requires active wallpaper session and PDH counter availability (S-14)"
+                                   FontSize="11"
+                                   Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <!-- GPU Video Decode -->
+                <Border Grid.Row="0" Grid.Column="2"
+                        Style="{StaticResource NovaStatusBadgeStyle}"
+                        Padding="20,16" CornerRadius="{StaticResource NovaCardRadius}">
+                    <StackPanel Spacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE714;" FontSize="16" Foreground="{StaticResource NovaRoseBrush}" />
+                            <TextBlock Text="GPU Video Decode" FontWeight="SemiBold" Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                        </StackPanel>
+                        <TextBlock Text="Unavailable"
+                                   FontSize="{StaticResource NovaFontSizeSubtitle}"
+                                   FontWeight="Bold"
+                                   Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                        <TextBlock Text="Requires video wallpaper active and PDH support"
+                                   FontSize="11"
+                                   Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Memory -->
+                <Border Grid.Row="1" Grid.Column="0"
+                        Style="{StaticResource NovaStatusBadgeStyle}"
+                        Padding="20,16" CornerRadius="{StaticResource NovaCardRadius}">
+                    <StackPanel Spacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE950;" FontSize="16" Foreground="{StaticResource NovaSuccessBrush}" />
+                            <TextBlock Text="Memory" FontWeight="SemiBold" Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                        </StackPanel>
+                        <TextBlock Text="{x:Bind ViewModel.MemoryDisplay, Mode=OneWay}"
+                                   FontSize="{StaticResource NovaFontSizeSubtitle}"
+                                   FontWeight="Bold"
+                                   Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                        <TextBlock Text="Working set + private bytes of NOVA processes"
+                                   FontSize="11"
+                                   Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Engine State -->
+                <Border Grid.Row="1" Grid.Column="1"
+                        Style="{StaticResource NovaStatusBadgeStyle}"
+                        Padding="20,16" CornerRadius="{StaticResource NovaCardRadius}">
+                    <StackPanel Spacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE9E9;" FontSize="16" Foreground="{StaticResource NovaWarningBrush}" />
+                            <TextBlock Text="Engine State" FontWeight="SemiBold" Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                        </StackPanel>
+                        <TextBlock Text="{x:Bind ViewModel.EngineState, Mode=OneWay}"
+                                   FontSize="{StaticResource NovaFontSizeSubtitle}"
+                                   FontWeight="Bold"
+                                   Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                        <TextBlock Text="Current active wallpaper execution state"
+                                   FontSize="11"
+                                   Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Power profile -->
+                <Border Grid.Row="1" Grid.Column="2"
+                        Style="{StaticResource NovaStatusBadgeStyle}"
+                        Padding="20,16" CornerRadius="{StaticResource NovaCardRadius}">
+                    <StackPanel Spacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE83E;" FontSize="16" Foreground="{StaticResource NovaCyanBrush}" />
+                            <TextBlock Text="Power Profile" FontWeight="SemiBold" Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                        </StackPanel>
+                        <TextBlock Text="{x:Bind ViewModel.ActiveProfile, Mode=OneWay}"
+                                   FontSize="{StaticResource NovaFontSizeSubtitle}"
+                                   FontWeight="Bold"
+                                   Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                        <TextBlock Text="Adaptive power profile according to battery/mains"
+                                   FontSize="11"
+                                   Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Note about honest metrics -->
+            <Border CornerRadius="{StaticResource NovaControlRadius}"
+                    Background="{StaticResource NovaCardBackgroundBrush}"
+                    BorderBrush="{StaticResource NovaCardBorderBrush}"
+                    BorderThickness="1"
+                    Padding="16,12"
+                    Margin="0,16,0,0">
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <FontIcon Glyph="&#xE946;" FontSize="20"
+                              Foreground="{StaticResource NovaCyanBrush}"
+                              VerticalAlignment="Top" />
+                    <TextBlock TextWrapping="Wrap"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                               FontSize="{StaticResource NovaFontSizeCaption}">
+                        <Run FontWeight="SemiBold" Text="About measurements: " />
+                        <Run Text="NOVA only shows values it can actually measure. GPU engine counters (3D and Video Decode) availability depends on your GPU driver — this is confirmed in Phase 3 (Spike S-14). CPU and memory metrics are always available but are sampled only while this page is open, to avoid the measurement costing what it measures." />
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <Border Height="24" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

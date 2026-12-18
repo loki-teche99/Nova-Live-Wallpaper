@@ -1,0 +1,11 @@
+﻿?? .gitignore
+?? "NOVA Live \342\200\224 Architecture and Implementation Blueprint.md"
+?? NovaLive.slnx
+?? artifacts/
+?? backup/
+?? docs/
+?? packages/
+?? samples/
+?? src/
+?? tests/
+?? tools/

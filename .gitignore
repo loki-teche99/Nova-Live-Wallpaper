@@ -1,0 +1,41 @@
+# .NET and Visual Studio
+bin/
+obj/
+*.user
+*.userosscache
+*.sln.docstates
+.vs/
+.vscode/
+
+# WinApp CLI
+.winapp/
+
+# Build and package outputs
+AppPackages/
+BundleArtifacts/
+Package.StoreAssociation.xml
+_pkg/
+*.msix
+*.msixbundle
+*.msixupload
+*.appxsym
+*.pfx
+*.cer
+artifacts/local-test/*.pfx
+artifacts/local-test/*.cer
+
+# Logs and databases
+*.log
+*.db
+*.db-wal
+*.db-shm
+
+# Native CMake builds
+build/
+*.lib
+*.exp
+
+/src/managed.zip
+/backup/
+/artifacts/backups/
+

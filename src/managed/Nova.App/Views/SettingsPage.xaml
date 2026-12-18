@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    NOVA Live — Settings Page
+    Blueprint: Section 17.3 (screen 18), Section 6.12
+-->
+<Page
+    x:Class="Nova.App.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="Transparent">
+
+    <ScrollViewer>
+        <StackPanel Margin="{StaticResource NovaPageMargin}" Spacing="0">
+
+            <!-- Header -->
+            <TextBlock Text="Settings" Style="{StaticResource TitleTextBlockStyle}" Margin="0,0,0,20" />
+
+            <!-- ── Appearance ─────────────────────────────────────── -->
+            <TextBlock Text="Appearance" Style="{StaticResource NovaSectionHeaderStyle}" />
+
+            <Border CornerRadius="{StaticResource NovaCardRadius}"
+                    Background="{StaticResource NovaCardBackgroundBrush}"
+                    BorderBrush="{StaticResource NovaCardBorderBrush}"
+                    BorderThickness="1"
+                    Margin="0,8,0,0">
+                <StackPanel>
+                    <!-- Theme row -->
+                    <Grid Padding="16,14" ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Application Theme"
+                                       FontWeight="SemiBold"
+                                       Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                            <TextBlock Text="Choose between dark, light, or follow Windows system setting"
+                                       Style="{StaticResource NovaSecondaryTextStyle}" />
+                        </StackPanel>
+                        <ComboBox x:Name="ThemeComboBox"
+                                  Grid.Column="1"
+                                  SelectionChanged="ThemeComboBox_SelectionChanged"
+                                  SelectedIndex="0"
+                                  MinWidth="140"
+                                  CornerRadius="{StaticResource NovaControlRadius}">
+                            <ComboBoxItem Content="Dark" Tag="Dark" />
+                            <ComboBoxItem Content="Light" Tag="Light" />
+                            <ComboBoxItem Content="System Default" Tag="System" />
+                        </ComboBox>
+                    </Grid>
+                    <MenuFlyoutSeparator />
+                    <!-- Animation intensity -->
+                    <Grid Padding="16,14" ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="200" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Animation Intensity"
+                                       FontWeight="SemiBold"
+                                       Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                            <TextBlock Text="Reduce or disable UI animations. Set to 0 to fully disable (also respects Windows Ease of Access)"
+                                       Style="{StaticResource NovaSecondaryTextStyle}" />
+                        </StackPanel>
+                        <Slider Grid.Column="1"
+                                Minimum="0" Maximum="1" StepFrequency="0.1" Value="1"
+                                VerticalAlignment="Center"
+                                TickFrequency="0.1" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- ── Startup ─────────────────────────────────────────── -->
+            <TextBlock Text="Startup" Style="{StaticResource NovaSectionHeaderStyle}" />
+            <Border CornerRadius="{StaticResource NovaCardRadius}"
+                    Background="{StaticResource NovaCardBackgroundBrush}"
+                    BorderBrush="{StaticResource NovaCardBorderBrush}"
+                    BorderThickness="1"
+                    Margin="0,8,0,0">
+                <StackPanel>
+                    <Grid Padding="16,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Start with Windows"
+                                       FontWeight="SemiBold"
+                                       Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                            <TextBlock Text="Launch NOVA Agent automatically at login to keep wallpapers active"
+                                       Style="{StaticResource NovaSecondaryTextStyle}" />
+                        </StackPanel>
+                        <ToggleSwitch Grid.Column="1" VerticalAlignment="Center" />
+                    </Grid>
+                    <MenuFlyoutSeparator />
+                    <Grid Padding="16,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Minimize to Tray on Close"
+                                       FontWeight="SemiBold"
+                                       Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                            <TextBlock Text="Closing the window keeps wallpapers playing via the Agent"
+                                       Style="{StaticResource NovaSecondaryTextStyle}" />
+                        </StackPanel>
+                        <ToggleSwitch Grid.Column="1" VerticalAlignment="Center" IsOn="True" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- ── Library Storage ────────────────────────────────── -->
+            <TextBlock Text="Library Storage" Style="{StaticResource NovaSectionHeaderStyle}" />
+            <Border CornerRadius="{StaticResource NovaCardRadius}"
+                    Background="{StaticResource NovaCardBackgroundBrush}"
+                    BorderBrush="{StaticResource NovaCardBorderBrush}"
+                    BorderThickness="1"
+                    Margin="0,8,0,0">
+                <Grid Padding="16,14" ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Library Location"
+                                   FontWeight="SemiBold"
+                                   Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                        <TextBlock x:Name="LibraryPathText"
+                                   Text="%LOCALAPPDATA%\NOVA Live\Library"
+                                   Style="{StaticResource NovaSecondaryTextStyle}"
+                                   FontFamily="Cascadia Mono, Consolas, monospace" />
+                        <TextBlock Text="Your wallpaper library is persistently stored and never deleted on update"
+                                   FontSize="11"
+                                   Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                    </StackPanel>
+                    <Button Grid.Column="1"
+                            Content="Open Folder"
+                            Click="OpenLibraryFolder_Click"
+                            Style="{StaticResource NovaSecondaryButtonStyle}"
+                            VerticalAlignment="Center" />
+                </Grid>
+            </Border>
+
+            <!-- ── Wallpaper Playback ─────────────────────────────── -->
+            <TextBlock Text="Wallpaper Playback" Style="{StaticResource NovaSectionHeaderStyle}" />
+            <Border CornerRadius="{StaticResource NovaCardRadius}"
+                    Background="{StaticResource NovaCardBackgroundBrush}"
+                    BorderBrush="{StaticResource NovaCardBorderBrush}"
+                    BorderThickness="1"
+                    Margin="0,8,0,0">
+                <StackPanel>
+                    <Grid Padding="16,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="260" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Automatic Wallpaper Pause" FontWeight="SemiBold" Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                            <TextBlock Text="Automatically pause video decoding &amp; rendering when another window is active to save GPU and battery" Style="{StaticResource NovaSecondaryTextStyle}" />
+                        </StackPanel>
+                        <ComboBox x:Name="AutoPauseComboBox" Grid.Column="1" HorizontalAlignment="Stretch"
+                                  SelectionChanged="AutoPauseComboBox_SelectionChanged">
+                            <ComboBoxItem Content="When another app is active (Default)" Tag="WhenAppActive" />
+                            <ComboBoxItem Content="When maximized / fullscreen" Tag="WhenMaximizedOrFullscreen" />
+                            <ComboBoxItem Content="Always play (Never pause)" Tag="Never" />
+                        </ComboBox>
+                    </Grid>
+                    <MenuFlyoutSeparator />
+                    <Grid Padding="16,14">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Enable Wallpaper Audio" FontWeight="SemiBold" Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                            <TextBlock Text="Wallpaper audio is muted by default and requires explicit opt-in per wallpaper" Style="{StaticResource NovaSecondaryTextStyle}" />
+                        </StackPanel>
+                        <ToggleSwitch Grid.Column="1" VerticalAlignment="Center" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- ── Battery Optimization ───────────────────────────── -->
+            <TextBlock Text="Battery Optimization" Style="{StaticResource NovaSectionHeaderStyle}" />
+            <Border CornerRadius="{StaticResource NovaCardRadius}"
+                    Background="{StaticResource NovaCardBackgroundBrush}"
+                    BorderBrush="{StaticResource NovaCardBorderBrush}"
+                    BorderThickness="1"
+                    Margin="0,8,0,0">
+                <StackPanel>
+                    <Grid Padding="16,14" ColumnSpacing="12">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="140" /></Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Reduce quality below battery %" FontWeight="SemiBold" Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                            <TextBlock Text="Switch to Balanced-Lite profile below this threshold (default 50%)" Style="{StaticResource NovaSecondaryTextStyle}" />
+                        </StackPanel>
+                        <NumberBox Grid.Column="1" Value="50" Minimum="0" Maximum="100"
+                                   SpinButtonPlacementMode="Compact"
+                                   VerticalAlignment="Center" />
+                    </Grid>
+                    <MenuFlyoutSeparator />
+                    <Grid Padding="16,14" ColumnSpacing="12">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="140" /></Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Eco mode below battery %" FontWeight="SemiBold" Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                            <TextBlock Text="Switch to Eco (15 FPS, 75% scale) below this threshold (default 25%)" Style="{StaticResource NovaSecondaryTextStyle}" />
+                        </StackPanel>
+                        <NumberBox Grid.Column="1" Value="25" Minimum="0" Maximum="100"
+                                   SpinButtonPlacementMode="Compact"
+                                   VerticalAlignment="Center" />
+                    </Grid>
+                    <MenuFlyoutSeparator />
+                    <Grid Padding="16,14" ColumnSpacing="12">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="140" /></Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Pause below battery %" FontWeight="SemiBold" Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                            <TextBlock Text="Fully suspend wallpaper below this level (default 15%)" Style="{StaticResource NovaSecondaryTextStyle}" />
+                        </StackPanel>
+                        <NumberBox Grid.Column="1" Value="15" Minimum="0" Maximum="100"
+                                   SpinButtonPlacementMode="Compact"
+                                   VerticalAlignment="Center" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- ── About ──────────────────────────────────────────── -->
+            <TextBlock Text="About" Style="{StaticResource NovaSectionHeaderStyle}" />
+            <Border CornerRadius="{StaticResource NovaCardRadius}"
+                    Background="{StaticResource NovaCardBackgroundBrush}"
+                    BorderBrush="{StaticResource NovaCardBorderBrush}"
+                    BorderThickness="1"
+                    Margin="0,8,0,0"
+                    Padding="16,14">
+                <StackPanel Spacing="4">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Border Width="48" Height="48" CornerRadius="10"
+                                Background="{StaticResource NovaAuroraGradient}">
+                            <TextBlock Text="N" FontSize="26" FontWeight="Bold" Foreground="White"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="NOVA Live" FontSize="18" FontWeight="SemiBold"
+                                       Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                            <TextBlock Text="Version 1.0.0.6 — Production Release"
+                                       Style="{StaticResource NovaSecondaryTextStyle}" />
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock Text="Premium live wallpaper application for Windows 11"
+                               Style="{StaticResource NovaSecondaryTextStyle}"
+                               Margin="0,8,0,0" />
+                    <TextBlock Text="Built with WinUI 3, Windows App SDK 2.7.0, .NET 10 LTS"
+                               FontSize="{StaticResource NovaFontSizeCaption}"
+                               Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,12,0,0">
+                        <Button Content="Open Logs Folder"
+                                Click="OpenLogsFolder_Click"
+                                Style="{StaticResource NovaSecondaryButtonStyle}"
+                                FontSize="12" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Height="24" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

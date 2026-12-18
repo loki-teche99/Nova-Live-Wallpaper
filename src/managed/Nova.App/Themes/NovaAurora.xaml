@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    NOVA Aurora Design System
+    Blueprint: Section 17.1 – Design principles and tokens
+    "Built on WinUI 3 theme resources so Fluent behavior comes for free."
+
+    Token philosophy:
+    - Use WinUI theme brushes as the foundation.
+    - Add NOVA-specific semantic tokens for gradients, hero surfaces, and cards.
+    - Never hardcode hex values in view XAML — always reference a token.
+    - Both Dark and Light themes work by switching the WinUI RequestedTheme.
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         NOVA AURORA COLOUR TOKENS
+         These are NOVA-specific additions on top of WinUI theme resources.
+         Use {StaticResource Nova*} in views.
+    ═══════════════════════════════════════════════════════════════════ -->
+
+    <!-- Primary accent: NOVA Cyan -->
+    <Color x:Key="NovaCyanColor">#FF35D6FF</Color>
+    <SolidColorBrush x:Key="NovaCyanBrush" Color="{StaticResource NovaCyanColor}" />
+
+    <!-- Secondary accent: NOVA Violet -->
+    <Color x:Key="NovaVioletColor">#FF8B5CF6</Color>
+    <SolidColorBrush x:Key="NovaVioletBrush" Color="{StaticResource NovaVioletColor}" />
+
+    <!-- Tertiary accent: NOVA Rose -->
+    <Color x:Key="NovaRoseColor">#FFF472B6</Color>
+    <SolidColorBrush x:Key="NovaRoseBrush" Color="{StaticResource NovaRoseColor}" />
+
+    <!-- Quaternary accent: NOVA Magenta -->
+    <Color x:Key="NovaMagentaColor">#FFD946EF</Color>
+    <SolidColorBrush x:Key="NovaMagentaBrush" Color="{StaticResource NovaMagentaColor}" />
+
+    <!-- State colors -->
+    <Color x:Key="NovaSuccessColor">#FFA3E635</Color>
+    <SolidColorBrush x:Key="NovaSuccessBrush" Color="{StaticResource NovaSuccessColor}" />
+
+    <Color x:Key="NovaWarningColor">#FFFBBF24</Color>
+    <SolidColorBrush x:Key="NovaWarningBrush" Color="{StaticResource NovaWarningColor}" />
+
+    <Color x:Key="NovaErrorColor">#FFFB7185</Color>
+    <SolidColorBrush x:Key="NovaErrorBrush" Color="{StaticResource NovaErrorColor}" />
+
+    <!-- Surface colors — dark-mode specific surfaces -->
+    <Color x:Key="NovaSurface1Color">#FF0B1020</Color>
+    <SolidColorBrush x:Key="NovaSurface1Brush" Color="{StaticResource NovaSurface1Color}" />
+
+    <Color x:Key="NovaSurface2Color">#FF10182A</Color>
+    <SolidColorBrush x:Key="NovaSurface2Brush" Color="{StaticResource NovaSurface2Color}" />
+
+    <Color x:Key="NovaSurface3Color">#FF172238</Color>
+    <SolidColorBrush x:Key="NovaSurface3Brush" Color="{StaticResource NovaSurface3Color}" />
+
+    <!-- Card border color — subtle, low-contrast -->
+    <Color x:Key="NovaCardBorderColor">#22FFFFFF</Color>
+    <SolidColorBrush x:Key="NovaCardBorderBrush" Color="{StaticResource NovaCardBorderColor}" />
+
+    <!-- Gradient stops for hero sections -->
+    <!-- Cyan → Electric Blue gradient -->
+    <LinearGradientBrush x:Key="NovaCyanBlueGradient" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#FF35D6FF" Offset="0.0"/>
+        <GradientStop Color="#FF1E8FFF" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <!-- Violet → Magenta gradient -->
+    <LinearGradientBrush x:Key="NovaVioletMagentaGradient" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#FF8B5CF6" Offset="0.0"/>
+        <GradientStop Color="#FFD946EF" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <!-- Aurora gradient (diagonal, used for hero sections and selected states) -->
+    <LinearGradientBrush x:Key="NovaAuroraGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FF35D6FF" Offset="0.0"/>
+        <GradientStop Color="#FF8B5CF6" Offset="0.5"/>
+        <GradientStop Color="#FFF472B6" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <!-- Subtle aurora for card selected state -->
+    <LinearGradientBrush x:Key="NovaAuroraSubtleGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#2235D6FF" Offset="0.0"/>
+        <GradientStop Color="#228B5CF6" Offset="0.5"/>
+        <GradientStop Color="#22F472B6" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <!-- Card background (uses theme variable + slight NOVA tint) -->
+    <SolidColorBrush x:Key="NovaCardBackgroundBrush" Color="#14FFFFFF" />
+    <SolidColorBrush x:Key="NovaCardHoverBackgroundBrush" Color="#20FFFFFF" />
+    <SolidColorBrush x:Key="NovaCardPressedBackgroundBrush" Color="#0DFFFFFF" />
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         TYPOGRAPHY TOKENS
+         Blueprint: Section 17.1 – Segoe UI Variable through WinUI type ramp
+    ═══════════════════════════════════════════════════════════════════ -->
+
+    <x:Double x:Key="NovaFontSizeCaption">12</x:Double>
+    <x:Double x:Key="NovaFontSizeBody">14</x:Double>
+    <x:Double x:Key="NovaFontSizeBodyStrong">14</x:Double>
+    <x:Double x:Key="NovaFontSizeSubtitle">20</x:Double>
+    <x:Double x:Key="NovaFontSizeTitle">28</x:Double>
+    <x:Double x:Key="NovaFontSizeDisplay">40</x:Double>
+
+    <FontWeight x:Key="NovaFontWeightRegular">Normal</FontWeight>
+    <FontWeight x:Key="NovaFontWeightMedium">Medium</FontWeight>
+    <FontWeight x:Key="NovaFontWeightSemiBold">SemiBold</FontWeight>
+    <FontWeight x:Key="NovaFontWeightBold">Bold</FontWeight>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         SPACING TOKENS
+         Blueprint: Section 17.1 – 4px base grid: 4, 8, 12, 16, 24, 32, 48
+    ═══════════════════════════════════════════════════════════════════ -->
+
+    <x:Double x:Key="NovaSpacing4">4</x:Double>
+    <x:Double x:Key="NovaSpacing8">8</x:Double>
+    <x:Double x:Key="NovaSpacing12">12</x:Double>
+    <x:Double x:Key="NovaSpacing16">16</x:Double>
+    <x:Double x:Key="NovaSpacing24">24</x:Double>
+    <x:Double x:Key="NovaSpacing32">32</x:Double>
+    <x:Double x:Key="NovaSpacing48">48</x:Double>
+
+    <Thickness x:Key="NovaPageMargin">24,16,24,24</Thickness>
+    <Thickness x:Key="NovaCardPadding">16,12,16,12</Thickness>
+    <Thickness x:Key="NovaSectionHeaderMargin">0,24,0,8</Thickness>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         SHAPE TOKENS
+         Blueprint: Section 17.1 – control radius 4, card and overlay radius 8
+    ═══════════════════════════════════════════════════════════════════ -->
+
+    <CornerRadius x:Key="NovaControlRadius">4</CornerRadius>
+    <CornerRadius x:Key="NovaCardRadius">8</CornerRadius>
+    <CornerRadius x:Key="NovaLargeCardRadius">12</CornerRadius>
+    <CornerRadius x:Key="NovaHeroRadius">16</CornerRadius>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         ANIMATION TOKENS
+         Blueprint: Section 17.1 – 83 to 250 ms, ease-out
+         Blueprint: 6.3 – specific durations
+    ═══════════════════════════════════════════════════════════════════ -->
+
+    <x:Double x:Key="NovaAnimDurationFast">120</x:Double>
+    <x:Double x:Key="NovaAnimDurationNormal">180</x:Double>
+    <x:Double x:Key="NovaAnimDurationMedium">220</x:Double>
+    <x:Double x:Key="NovaAnimDurationSlow">260</x:Double>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         NOVA WALLPAPER CARD STYLE
+         Blueprint: Section 6.7 – card components
+         Blueprint: Section 17.1 – thumbnail cards use radius 8
+    ═══════════════════════════════════════════════════════════════════ -->
+    <Style x:Key="NovaWallpaperCardStyle" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource NovaCardBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource NovaCardBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{StaticResource NovaCardRadius}" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="UseSystemFocusVisuals" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid x:Name="RootGrid"
+                          CornerRadius="{StaticResource NovaCardRadius}"
+                          Background="{TemplateBinding Background}">
+                        <Border x:Name="BorderElement"
+                                CornerRadius="{StaticResource NovaCardRadius}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" />
+                        <ContentPresenter x:Name="ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          Padding="{TemplateBinding Padding}"
+                                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="RootGrid.Background"
+                                                Value="{StaticResource NovaCardHoverBackgroundBrush}" />
+                                        <Setter Target="BorderElement.BorderBrush"
+                                                Value="{StaticResource NovaCyanBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <VisualState.Setters>
+                                        <Setter Target="RootGrid.Background"
+                                                Value="{StaticResource NovaCardPressedBackgroundBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="RootGrid.Opacity" Value="0.4" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         NOVA PRIMARY BUTTON STYLE
+    ═══════════════════════════════════════════════════════════════════ -->
+    <Style x:Key="NovaPrimaryButtonStyle" TargetType="Button" BasedOn="{StaticResource AccentButtonStyle}">
+        <Setter Property="CornerRadius" Value="{StaticResource NovaControlRadius}" />
+        <Setter Property="FontWeight" Value="{StaticResource NovaFontWeightSemiBold}" />
+        <Setter Property="Padding" Value="20,8" />
+    </Style>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         NOVA SECONDARY BUTTON STYLE
+    ═══════════════════════════════════════════════════════════════════ -->
+    <Style x:Key="NovaSecondaryButtonStyle" TargetType="Button">
+        <Setter Property="CornerRadius" Value="{StaticResource NovaControlRadius}" />
+        <Setter Property="Padding" Value="16,8" />
+        <Setter Property="FontWeight" Value="{StaticResource NovaFontWeightMedium}" />
+    </Style>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         NOVA SECTION HEADER STYLE
+    ═══════════════════════════════════════════════════════════════════ -->
+    <Style x:Key="NovaSectionHeaderStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="{StaticResource NovaFontSizeSubtitle}" />
+        <Setter Property="FontWeight" Value="{StaticResource NovaFontWeightSemiBold}" />
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+        <Setter Property="Margin" Value="{StaticResource NovaSectionHeaderMargin}" />
+    </Style>
+
+    <!-- NOVA Secondary text style -->
+    <Style x:Key="NovaSecondaryTextStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="{StaticResource NovaFontSizeCaption}" />
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+    </Style>
+
+    <!-- NOVA status badge style -->
+    <Style x:Key="NovaStatusBadgeStyle" TargetType="Border">
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="Padding" Value="8,2" />
+        <Setter Property="Background" Value="{StaticResource NovaCardBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource NovaCardBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         NOVA WEBSITE TILE STYLE
+         Blueprint: Section 6.9 – browser screen, square website shortcut cards
+    ═══════════════════════════════════════════════════════════════════ -->
+    <Style x:Key="NovaWebsiteTileStyle" TargetType="Button">
+        <Setter Property="Width" Value="96" />
+        <Setter Property="Height" Value="96" />
+        <Setter Property="CornerRadius" Value="{StaticResource NovaCardRadius}" />
+        <Setter Property="Background" Value="{StaticResource NovaCardBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource NovaCardBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="8" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+
+</ResourceDictionary>

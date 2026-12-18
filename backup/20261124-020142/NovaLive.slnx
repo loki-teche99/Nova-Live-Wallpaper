@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/managed/">
+    <Project Path="src/managed/Nova.Agent/Nova.Agent.csproj" />
+    <Project Path="src/managed/Nova.App/Nova.App.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="src/managed/Nova.Contracts/Nova.Contracts.csproj" />
+    <Project Path="src/managed/Nova.Core/Nova.Core.csproj" />
+    <Project Path="src/managed/Nova.Library/Nova.Library.csproj" />
+    <Project Path="src/managed/Nova.Power/Nova.Power.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/managed/">
+    <Project Path="tests/managed/Nova.Tests/Nova.Tests.csproj" />
+  </Folder>
+</Solution>

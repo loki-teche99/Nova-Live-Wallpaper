@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Nova.App (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Nova.App (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
